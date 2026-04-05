@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User's role in the system" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the user was created" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Lead": {
+      "title": "Financial Lead",
+      "description": "Stores lead information captured from calculators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user who submitted the lead (optional)" },
+        "name": { "type": "string", "description": "Full name of the lead" },
+        "email": { "type": "string", "format": "email", "description": "Email address of the lead" },
+        "phone": { "type": "string", "description": "Phone number of the lead" },
+        "calculatorType": { "type": "string", "description": "Type of calculator used" },
+        "calculatorData": { "type": "object", "description": "Raw data from the calculator" },
+        "score": { "type": "number", "description": "Lead quality score" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "closed"], "description": "Current status of the lead" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the lead was captured" }
+      },
+      "required": ["name", "email", "phone", "calculatorType"]
+    },
+    "Calculation": {
+      "title": "Saved Calculation",
+      "description": "Stores calculations saved by users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the owner" },
+        "type": { "type": "string", "description": "Type of calculator" },
+        "data": { "type": "object", "description": "Calculation inputs and results" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when saved" }
+      },
+      "required": ["userId", "type", "data"]
+    },
+    "Offer": {
+      "title": "Financial Offer",
+      "description": "Stores bank offers and financial products.",
+      "type": "object",
+      "properties": {
+        "bankName": { "type": "string", "description": "Name of the bank" },
+        "productName": { "type": "string", "description": "Name of the product" },
+        "type": { "type": "string", "description": "Product type (mortgage, credit-card, etc.)" },
+        "interestRate": { "type": "number", "description": "Interest rate or profit rate" },
+        "minSalary": { "type": "number", "description": "Minimum salary requirement" },
+        "features": { "type": "array", "items": { "type": "string" }, "description": "Key features" },
+        "link": { "type": "string", "format": "uri", "description": "Link to the product page" },
+        "isActive": { "type": "boolean", "description": "Whether the offer is currently active" }
+      },
+      "required": ["bankName", "productName", "type", "interestRate"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Captured financial leads"
+    },
+    "/calculations/{calcId}": {
+      "schema": "Calculation",
+      "description": "User's saved calculations"
+    },
+    "/offers/{offerId}": {
+      "schema": "Offer",
+      "description": "Available financial products"
+    }
+  }
+}
